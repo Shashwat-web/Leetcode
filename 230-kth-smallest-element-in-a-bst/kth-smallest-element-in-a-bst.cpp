@@ -11,24 +11,24 @@
  */
 class Solution {
 public:
-    int solve(TreeNode* root, int& k){
-        if(root == nullptr) return -1 ;
+    int solve(TreeNode* root, int k, int &c){
+        if(!root)
+            return -1 ;
+
+        int left = solve(root->left, k, c) ;
+        if (left != -1) return left ; 
+
+        c ++ ;
+        if(c == k)
+            return root->val ;
+
+        return solve(root->right, k, c) ;
         
-        int left = solve(root->left, k) ;
-
-        if(left != -1)
-        return left ;
-
-        k -- ; 
-
-        if(k == 0) return root->val ;
-
-        return solve(root->right, k) ;
     }
-
     int kthSmallest(TreeNode* root, int k) {
-        if (!root) return -1 ;
-
-        return solve(root, k ) ;
+ 
+        int c = 0 ;
+        return solve(root, k, c);
     }
 };
+
